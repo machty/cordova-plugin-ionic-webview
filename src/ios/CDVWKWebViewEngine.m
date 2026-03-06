@@ -204,6 +204,20 @@
     configuration.allowsInlineMediaPlayback = [settings cordovaBoolSettingForKey:@"AllowInlineMediaPlayback" defaultValue:YES];
     configuration.suppressesIncrementalRendering = [settings cordovaBoolSettingForKey:@"SuppressesIncrementalRendering" defaultValue:NO];
     configuration.allowsAirPlayForMediaPlayback = [settings cordovaBoolSettingForKey:@"MediaPlaybackAllowsAirPlay" defaultValue:YES];
+
+    if (@available(iOS 13.0, *)) {
+          // Alex: I changed this / hard-wired this because iPads running the FutureProof Platform
+          // were showing up in Desktop mode and causing buttons and other UI elements to shrink.
+         configuration.defaultWebpagePreferences.preferredContentMode = WKContentModeMobile;
+
+//        NSString *contentMode = [settings cordovaSettingForKey:@"PreferredContentMode"];
+//        if ([contentMode isEqual: @"mobile"]) {
+//            configuration.defaultWebpagePreferences.preferredContentMode = WKContentModeMobile;
+//        } else if ([contentMode isEqual: @"desktop"]) {
+//            configuration.defaultWebpagePreferences.preferredContentMode = WKContentModeDesktop;
+//        }
+    }
+
     return configuration;
 }
 
